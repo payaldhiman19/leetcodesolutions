@@ -9,35 +9,30 @@
  * }
  */
 class Solution {
-    public ListNode merge(ListNode h1,ListNode h2){
-        if(h1==null&&h2==null){
-            return null;
-        }
-        if(h1==null)return h2;
-        if(h2==null)return h1;
-        if(h1.val<h2.val){
-            h1.next=merge(h1.next,h2);
-            return h1;
+    public ListNode merge(ListNode l1,ListNode l2){
+        if(l1==null)return l2;
+        if(l2==null)return l1;
+        if(l1.val<l2.val){
+          l1.next=merge(l1.next,l2);
+          return l1;  
         }else{
-             h2.next=merge(h1,h2.next);
-            return h2;
+            l2.next=merge(l1,l2.next);
+            return l2;
         }
     }
     public ListNode sortList(ListNode head) {
-        if(head==null||head.next==null){
-            return head;
-        }
-        ListNode slow=head;
-        ListNode fast=head;
-        ListNode prev=null;
-        while(fast!=null&&fast.next!=null){
-         prev=slow;
-         slow=slow.next;
-         fast=fast.next.next;
-        }
-        prev.next=null;
-        ListNode f=sortList(head);
-        ListNode s=sortList(slow);
-        return merge(f,s);
+      if(head==null ||head.next==null)return head;
+      ListNode slow=head;
+      ListNode fast=head;
+      ListNode prev=null;
+      while(fast!=null && fast.next!=null){
+        prev=slow;
+        slow=slow.next;
+        fast=fast.next.next;
+      }  
+      prev.next=null;
+      ListNode l1=sortList(head);
+      ListNode l2=sortList(slow);
+      return merge(l1,l2);
     }
 }
