@@ -15,17 +15,17 @@ class Solution {
         ListNode prev=dummy;
         ListNode curr=head;
         while(curr!=null){
-            if(curr.next!=null&&curr.val==curr.next.val){
-                //skip duplicates more
-               while(curr.next!=null&&curr.val==curr.next.val){
-                curr=curr.next; //remove duplicates
-               }
-               prev.next=curr.next;
-               }else{
-                  prev=prev.next; //move ahead
-               }
-             curr=curr.next;
+            if(curr.next!=null && curr.val==curr.next.val){
+                //skip duplicates
+                while(curr.next!=null && curr.val==curr.next.val){
+                    curr=curr.next;
+                }
+                prev.next=curr.next;
+            }else{
+                prev=prev.next;
             }
-        return dummy.next;
+            curr=curr.next;
+        }
+        return dummy.next; 
     }
 }
